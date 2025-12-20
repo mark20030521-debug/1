@@ -1,5 +1,6 @@
 import matplotlib.pyplot as A
 import numpy as np
+from matplotlib.ticker import FormatStrFormatter
 def b(file_name):
     with open(file_name, "r", encoding="utf-8") as file:
         lines = file.readlines()
@@ -25,4 +26,5 @@ A.ylabel("Scores")
 A.title("Student Scores by Subject")
 A.legend()
 A.grid(True)
+A.gca().yaxis.set_major_formatter(FormatStrFormatter('%.2f'))
 A.savefig("scores_plot.png")
